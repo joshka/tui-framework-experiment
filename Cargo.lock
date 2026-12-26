@@ -610,9 +610,9 @@ dependencies = [
 
 [[package]]
 name = "itertools"
-version = "0.14.0"
+version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2b192c782037fadd9cfa75548310488aabdbf3d2da73885b31bd0abd03351285"
+checksum = "de7aab33a5f321dcd218eee5771b2b5fab21fcc09c39b40b7e2adb8fd882bfe8"
 dependencies = [
  "either",
 ]
@@ -1618,7 +1618,7 @@ dependencies = [
  "color-eyre",
  "crossterm",
  "derive_builder",
- "itertools 0.14.0",
+ "itertools 0.16.0",
  "rand 0.9.3",
  "ratatui",
  "rstest",
