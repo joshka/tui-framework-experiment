@@ -1,7 +1,9 @@
 use std::io::{self};
 
 use color_eyre::Result;
-use ratatui::{prelude::*, style::palette::tailwind, symbols::border::*, widgets::*};
+use ratatui::{
+    prelude::*, style::palette::tailwind, symbols::border::*, widgets::*, DefaultTerminal,
+};
 use strum::{Display, EnumIter, IntoEnumIterator};
 use tui_framework_experiment::events::*;
 
@@ -43,7 +45,7 @@ impl App {
         }
     }
 
-    pub fn run(&mut self, mut terminal: Terminal<impl Backend>) -> Result<()> {
+    pub fn run(&mut self, mut terminal: DefaultTerminal) -> Result<()> {
         while self.is_running() {
             self.draw(&mut terminal)?;
             self.handle_events()?;
@@ -55,7 +57,7 @@ impl App {
         self.state == RunningState::Running
     }
 
-    fn draw(&mut self, terminal: &mut Terminal<impl Backend>) -> io::Result<()> {
+    fn draw(&mut self, terminal: &mut DefaultTerminal) -> io::Result<()> {
         terminal.draw(|frame| frame.render_widget(self, frame.area()))?;
         Ok(())
     }

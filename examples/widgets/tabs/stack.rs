@@ -2,7 +2,7 @@ use rand::Rng;
 use ratatui::prelude::*;
 use ratatui::widgets::*;
 use tui_framework_experiment::events::{EventHandler, Key, KeyPressedEvent, MouseEvent};
-use tui_framework_experiment::StackContainer;
+use tui_framework_experiment::{StackContainer, StackWidget};
 
 #[derive(Debug)]
 pub struct StackTab {
@@ -74,7 +74,7 @@ impl StackTab {
         self.stack.remove(self.counter);
     }
 
-    fn random_widget(&mut self) -> (Box<dyn WidgetRef>, Constraint) {
+    fn random_widget(&mut self) -> (Box<dyn StackWidget>, Constraint) {
         let text = format!("Item {}", self.counter);
 
         let mut rng = rand::rng();
@@ -86,7 +86,7 @@ impl StackTab {
 
         let choice = rng.random_range(0..3);
 
-        let widget: Box<dyn WidgetRef> = match choice {
+        let widget: Box<dyn StackWidget> = match choice {
             0 => Box::new(Paragraph::new(format!("{}\n(paragraph)", text)).style(style)),
             1 => Box::new(Line::styled(format!("{} (line)", text), style)),
             2 => Box::new(Span::styled(format!("{} (span)", text), style)),
