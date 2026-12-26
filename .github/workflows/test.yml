@@ -161,6 +161,7 @@ jobs:
       - name: Upload to codecov.io
         uses: codecov/codecov-action@v5
         with:
-          fail_ci_if_error: true
+          # coverage is informational, so a failed upload should not fail CI
+          fail_ci_if_error: false
           token: ${{ secrets.CODECOV_TOKEN }}
           env_vars: OS,RUST
