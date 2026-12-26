@@ -46,4 +46,4 @@ pub mod stack_container;
 pub mod toggle_switch;
 
 pub use button::{Button, State as ButtonState, Theme as ButtonTheme};
-pub use stack_container::StackContainer;
+pub use stack_container::{StackContainer, StackWidget};

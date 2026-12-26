@@ -1,7 +1,24 @@
 use ratatui::layout::Flex;
 use ratatui::prelude::*;
-use ratatui::widgets::WidgetRef;
 use std::fmt;
+
+/// A widget that can be stored in a [`StackContainer`] and rendered repeatedly
+///
+/// This is implemented for every type `W` where `&W` implements [`Widget`], which includes all of
+/// the built-in Ratatui widgets. To use a custom widget, implement [`Widget`] for a reference to it.
+pub trait StackWidget {
+    /// Draws the widget in the given area of the buffer without consuming it
+    fn render_ref(&self, area: Rect, buf: &mut Buffer);
+}
+
+impl<W> StackWidget for W
+where
+    for<'a> &'a W: Widget,
+{
+    fn render_ref(&self, area: Rect, buf: &mut Buffer) {
+        self.render(area, buf);
+    }
+}
 
 /// A container that stacks widgets in a given direction
 ///
@@ -31,7 +48,7 @@ pub struct StackContainer {
     flex: Flex,
     margin: u16,
     spacing: u16,
-    widgets: Vec<(Box<dyn WidgetRef>, Constraint)>,
+    widgets: Vec<(Box<dyn StackWidget>, Constraint)>,
 }
 
 impl fmt::Debug for StackContainer {
@@ -73,17 +90,17 @@ impl StackContainer {
         self
     }
 
-    pub fn with_widget(mut self, widget: Box<dyn WidgetRef>, constraint: Constraint) -> Self {
+    pub fn with_widget(mut self, widget: Box<dyn StackWidget>, constraint: Constraint) -> Self {
         self.widgets.push((widget, constraint));
         self
     }
 
-    pub fn with_widgets(mut self, widgets: Vec<(Box<dyn WidgetRef>, Constraint)>) -> Self {
+    pub fn with_widgets(mut self, widgets: Vec<(Box<dyn StackWidget>, Constraint)>) -> Self {
         self.widgets = widgets;
         self
     }
 
-    pub fn push(&mut self, widget: Box<dyn WidgetRef>, constraint: Constraint) {
+    pub fn push(&mut self, widget: Box<dyn StackWidget>, constraint: Constraint) {
         self.widgets.push((widget, constraint));
     }
 
@@ -104,6 +121,27 @@ impl Widget for &StackContainer {
         let widgets = self.widgets.iter().map(|(w, _)| w);
         for (widget, area) in widgets.zip(areas.iter()) {
             widget.render_ref(*area, buf);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use ratatui::widgets::Paragraph;
+
+    use super::*;
+
+    #[test]
+    fn renders_mixed_widgets_repeatedly() {
+        let stack = StackContainer::vertical().with_widgets(vec![
+            (Box::new(Line::raw("line")), Constraint::Length(1)),
+            (Box::new(Paragraph::new("one\ntwo")), Constraint::Length(2)),
+        ]);
+        let area = Rect::new(0, 0, 4, 3);
+        for _ in 0..2 {
+            let mut buf = Buffer::empty(area);
+            stack.render(area, &mut buf);
+            assert_eq!(buf, Buffer::with_lines(["line", "one", "two"]));
         }
     }
 }
