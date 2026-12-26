@@ -1,4 +1,4 @@
-use rand::Rng;
+use rand::RngExt;
 use ratatui::prelude::*;
 use ratatui::widgets::*;
 use tui_framework_experiment::events::{EventHandler, Key, KeyPressedEvent, MouseEvent};
