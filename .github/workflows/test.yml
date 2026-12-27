@@ -93,7 +93,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        # Renovate waits for every job before merging, and macOS jobs may never start.
+        os: ${{ fromJSON(github.event.pull_request.user.login == 'renovate[bot]' && '["windows-latest"]' || '["macos-latest", "windows-latest"]') }}
     steps:
       # if your project needs OpenSSL, uncomment this to fix Windows builds.
       # it's commented out by default as the install command takes 5-10m.

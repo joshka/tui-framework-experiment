@@ -1,7 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>joshka/renovate-config",
-    "github>joshka/renovate-config:no-automerge"
-  ]
+  "extends": ["github>joshka/renovate-config", "github>joshka/renovate-config:hands-off"]
 }
