@@ -160,7 +160,7 @@ jobs:
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
       - name: Upload to codecov.io
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           # coverage is informational, so a failed upload should not fail CI
           fail_ci_if_error: false
